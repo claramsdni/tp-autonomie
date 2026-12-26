@@ -1,0 +1,75 @@
+import json
+import os
+
+FICHIER = "etudiants.json"
+
+
+def charger_etudiants():
+    """Charge les étudiants depuis le fichier JSON."""
+    if os.path.exists(FICHIER):
+        with open(FICHIER, "r", encoding="utf-8") as fichier:
+            return json.load(fichier)
+    return []
+
+
+def sauvegarder_etudiants(etudiants):
+    """Sauvegarde les étudiants dans le fichier JSON."""
+    with open(FICHIER, "w", encoding="utf-8") as fichier:
+        json.dump(etudiants, fichier, indent=4, ensure_ascii=False)
+
+
+def ajouter_etudiant(etudiants):
+    """Ajoute un nouvel étudiant."""
+    nom = input("Nom de l'étudiant : ")
+    prenom = input("Prénom de l'étudiant : ")
+    age = input("Âge de l'étudiant : ")
+
+    etudiant = {
+        "nom": nom,
+        "prenom": prenom,
+        "age": age
+    }
+
+    etudiants.append(etudiant)
+    sauvegarder_etudiants(etudiants)
+
+    print("Étudiant ajouté avec succès !")
+
+
+def afficher_etudiants(etudiants):
+    """Affiche tous les étudiants."""
+    if not etudiants:
+        print("Aucun étudiant enregistré.")
+        return
+
+    for i, etudiant in enumerate(etudiants, start=1):
+        print(f"{i}. {etudiant['prenom']} {etudiant['nom']} - {etudiant['age']} ans")
+
+
+def rechercher_etudiant(etudiants):
+    """Recherche un étudiant par son nom."""
+    nom = input("Entrez le nom à rechercher : ").lower()
+
+    resultats = [
+        e for e in etudiants if nom in e["nom"].lower()
+    ]
+
+    if resultats:
+        for etudiant in resultats:
+            print(f"{etudiant['prenom']} {etudiant['nom']} - {etudiant['age']} ans")
+    else:
+        print("Aucun étudiant trouvé.")
+
+
+def supprimer_etudiant(etudiants):
+    """Supprime un étudiant par son nom."""
+    nom = input("Nom de l'étudiant à supprimer : ").lower()
+
+    for etudiant in etudiants:
+        if etudiant["nom"].lower() == nom:
+            etudiants.remove(etudiant)
+            sauvegarder_etudiants(etudiants)
+            print("Étudiant supprimé avec succès !")
+            return
+
+    print("Étudiant introuvable.")

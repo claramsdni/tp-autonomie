@@ -1,0 +1,44 @@
+from fonctions import (
+    charger_etudiants,
+    ajouter_etudiant,
+    afficher_etudiants,
+    rechercher_etudiant,
+    supprimer_etudiant
+)
+
+
+def menu():
+    etudiants = charger_etudiants()
+
+    while True:
+        print("\n===== GESTION DES ETUDIANTS =====")
+        print("1. Ajouter un étudiant")
+        print("2. Afficher les étudiants")
+        print("3. Rechercher un étudiant")
+        print("4. Supprimer un étudiant")
+        print("5. Quitter")
+
+        choix = input("Votre choix : ")
+
+        if choix == "1":
+            ajouter_etudiant(etudiants)
+
+        elif choix == "2":
+            afficher_etudiants(etudiants)
+
+        elif choix == "3":
+            rechercher_etudiant(etudiants)
+
+        elif choix == "4":
+            supprimer_etudiant(etudiants)
+
+        elif choix == "5":
+            print("Au revoir !")
+            break
+
+        else:
+            print("Choix invalide. Réessayez.")
+
+
+if __name__ == "__main__":
+    menu()
